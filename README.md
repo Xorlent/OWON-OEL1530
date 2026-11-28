@@ -9,7 +9,8 @@ A small Python driver, command-line interface, and self-test for the
 - Measurement readback and a repeatable health check
 - No dependencies beyond `pyserial`
 
-The firmware quirks in section 4 my be specific to the tested firmware.
+The command set is probably shared with other OEL 15/30/60 models, but only the OEL1530 was 
+tested. The firmware quirks in section 4 may be specific to the tested firmware.
 
 ## Files
 
