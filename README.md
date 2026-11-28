@@ -56,9 +56,8 @@ with OwonOEL1530(port) as load:
     ...
 ```
 
-`find_port()` matches USB VID `0x1a86` (CH340) and a few description strings.
-Other CH340 devices can match too, so pass the port explicitly when more than
-one is attached.
+find_port() scans CH340 ports, queries *IDN?, and accepts only OWON,OEL1530. 
+Pass the port explicitly if multiple OEL1530 units are attached.
 
 ### Command line examples
 
