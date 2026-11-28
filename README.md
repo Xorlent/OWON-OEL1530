@@ -39,7 +39,7 @@ from owon_oel1530 import OwonOEL1530
 
 with OwonOEL1530("COM7") as load:
     load.remote()
-    print(load.idn())              # OWON,OEL1530,26221569,FV:V1.5.0
+    print(load.idn())              # OWON,OEL1530,12345678,FV:V1.5.0
     load.set_current(0.5)          # selects CC and sets 0.5 A
     load.input_on()
     print(load.measure())          # Measurement(volts=..., amps=..., watts=...)
