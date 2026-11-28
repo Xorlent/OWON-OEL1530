@@ -1,7 +1,7 @@
 # OWON OEL1530 SCPI driver
 
 A small Python driver, command-line interface, and self-test for the
-**OWON OEL1530** (300 W / 150 V / 30 A programmable DC electronic load).
+**OWON OEL1530** programmable DC electronic load (150 V / 30 A / 300 W).
 
 - SCPI over the USB-serial port (CH340, 115200 8N1)
 - CC, CV, CR, CP and dynamic CC
