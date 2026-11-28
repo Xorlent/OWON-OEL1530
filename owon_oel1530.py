@@ -38,18 +38,26 @@ FUNCTIONS = {
 MIN_DWELL_MS = 0.1
 
 
-def find_port(keywords: tuple[str, ...] = ("CH340", "OWON", "USB-SERIAL", "USB SERIAL")) -> str | None:
-    """Return the first serial port that looks like an OWON USB-serial adapter.
+def find_port() -> str | None:
+    """Find an OWON OEL1530 by querying CH340 serial ports.
 
-    The OEL1530 uses a CH340 bridge (USB VID 0x1a86). Other CH340 devices can
-    also match, so pass an explicit port when more than one is attached.
+    Other CH340 devices, including the OWON SPE6053, may also be attached. Only
+    a port whose ``*IDN?`` reply starts with ``OWON,OEL1530`` is returned.
     """
     for port in list_ports.comports():
-        if port.vid == 0x1A86:
-            return port.device
         text = f"{port.device} {port.description} {port.manufacturer or ''}".upper()
-        if any(keyword.upper() in text for keyword in keywords):
-            return port.device
+        if port.vid != 0x1A86 and "CH340" not in text and "OWON" not in text:
+            continue
+        try:
+            with serial.Serial(port.device, 115200, timeout=0.6) as link:
+                link.reset_input_buffer()
+                link.write(b"*IDN?\n")
+                time.sleep(0.25)
+                reply = link.read_all().decode(errors="replace").strip()
+            if reply.upper().startswith("OWON,OEL1530"):
+                return port.device
+        except Exception:
+            continue
     return None
 
 
